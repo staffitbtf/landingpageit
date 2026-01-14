@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal IT PT Balatif</title>
+    <!-- Mengambil Icon dari FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Reset dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+
+            /* --- BACKGROUND DINAMIS --- */
+            /* Menggunakan gambar bertema tech/office dari Picsum */
+            background-image: url('https://picsum.photos/seed/technology/1920/1080');
+            background-size: 120%;
+            /* Ukuran lebih besar agar bisa di-zoom */
+            background-position: center;
+            background-attachment: fixed;
+            /* Background tetap saat discroll */
+
+            /* Overlay gelap transparan agar tulisan terbaca & gambar lebih elegan */
+            position: relative;
+        }
+
+        /* Overlay Hitam transparan di atas background gambar */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            /* Kegelapan 40% */
+            z-index: -1;
+            /* Di belakang konten */
+        }
+
+        /* ANIMASI BACKGROUND: Perbesaran perlahan (Ken Burns Effect) */
+        @keyframes zoomBackground {
+            0% {
+                background-size: 100%;
+            }
+
+            100% {
+                background-size: 120%;
+            }
+        }
+
+        /* Menerapkan animasi pada body */
+        body {
+            animation: zoomBackground 15s infinite alternate ease-in-out;
+        }
+
+        /* Wadah Utama (Jendela/Card) */
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            /* Putih transparan (Glassmorphism) */
+            backdrop-filter: blur(10px);
+            /* Efek blur kaca modern */
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            /* Bayangan lebih kuat */
+            text-align: center;
+            max-width: 550px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        /* Efek halus saat mouse di atas kartu */
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Styling Judul */
+        h1 {
+            color: #1e293b;
+            font-size: 2.2rem;
+            line-height: 1.3;
+            margin-bottom: 40px;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Wadah Tombol */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Styling Tombol Dasar */
+        .btn-large {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 30px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: none;
+            /* Hilangkan border default */
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efek Hover pada Tombol */
+        .btn-large:hover {
+            transform: scale(1.03) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .btn-large:active {
+            transform: scale(0.98);
+        }
+
+        /* Ikon Tombol */
+        .btn-large i {
+            margin-right: 15px;
+            font-size: 1.6rem;
+        }
+
+        /* --- WARNA TOMBOL YANG LEBIH "SEMARAK" --- */
+
+        /* Tombol 1: Hardware (Biru Cerah ke Cyan) */
+        .btn-hardware {
+            background: linear-gradient(135deg, #0061ff 0%, #60efff 100%);
+        }
+
+        /* Tombol 2: Software (Ungu ke Pink) */
+        .btn-software {
+            background: linear-gradient(135deg, #b721ff 0%, #21d4fd 100%);
+        }
+
+        /* Efek kilauan cahaya saat hover */
+        .btn-large::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-large:hover::after {
+            left: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <!-- Judul Besar -->
+        <h1>Permintaan Perbaikan Hardware dan Software PT Balatif</h1>
+
+        <!-- Grup Tombol -->
+        <div class="button-group">
+
+            <!-- Tombol 1: Hardware -->
+            <a href="https://forms.gle/FU21sxXb52Aki2zB8" target="_blank" class="btn-large btn-software">
+                <i class="fa-solid fa-laptop-code"></i>
+                Perbaikan Hardware
+            </a>
+
+            <!-- Tombol 2: Software -->
+
+            <a href="https://forms.gle/V3gsxkJrmb4vEPRt7" target="_blank" class="btn-large btn-hardware">
+                <i class="fa-solid fa-microchip"></i> <!-- Ikon Microchip -->
+                Perbaikan Software
+            </a>
+        </div>
+    </div>
+
+</body>
+
+</html>
